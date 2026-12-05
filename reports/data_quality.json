@@ -1,0 +1,12 @@
+{
+  "consumption_records": 101575,
+  "households": 4063,
+  "months": 25,
+  "missing_consumption": 590,
+  "zero_consumption": 2332,
+  "first_month": "2022-10-01",
+  "last_month": "2024-10-01",
+  "survey_records": 4063,
+  "earliest_survey_date": "2023-12-09",
+  "latest_survey_date": "2024-10-24"
+}

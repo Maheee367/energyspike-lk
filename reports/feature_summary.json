@@ -1,0 +1,18 @@
+{
+  "total_records": 88518,
+  "unique_households": 4063,
+  "historical_feature_count": 12,
+  "split_counts": {
+    "train": 64392,
+    "validation": 12070,
+    "test": 12056
+  },
+  "development_surge_records": 5591,
+  "development_surge_rate": 0.07312128900630378,
+  "survey_available_records": 26955,
+  "survey_available_by_split": {
+    "test": 10177,
+    "train": 8493,
+    "validation": 8285
+  }
+}

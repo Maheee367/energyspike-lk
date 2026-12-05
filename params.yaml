@@ -1,0 +1,50 @@
+
+project:
+  name: energyspike-lk
+  random_state: 42
+
+data:
+  raw_dir: data/raw/data
+  interim_dir: data/interim
+  processed_dir: data/processed
+  survey_wave: 1
+
+features:
+  history_months: 3
+  exclude_missing_windows: true
+  retain_zero_consumption: true
+  retain_extreme_consumption: true
+
+target:
+  name: consumption_surge
+  relative_increase: 0.30
+  absolute_increase_kwh: 20.0
+
+tracking:
+  repo_owner: maheehashi67
+  repo_name: energyspike-lk
+  experiment_name: energyspike-model-development
+
+evaluation:
+  primary_metric: average_precision
+  random_state: 42
+  validation_start: "2024-05-01"
+  test_start: "2024-08-01"
+
+models:
+  baseline:
+    logistic_regression:
+      max_iter: 2000
+
+    decision_tree:
+      max_depth: 5
+
+  catboost:
+    iterations: 500
+    depth: 6
+    learning_rate: 0.05
+
+  lightgbm:
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 31
