@@ -1,0 +1,35 @@
+{
+  "model": "catboost",
+  "trial": 7,
+  "train_ap": 0.40669805001363407,
+  "validation_ap": 0.3411513717479987,
+  "ap_gap": 0.06554667826563537,
+  "validation_roc_auc": 0.7877617537286834,
+  "validation_f1_at_0_5": 0.26434426229508196,
+  "runtime_seconds": 3.106874399993103,
+  "parameters": "{\"allow_writing_files\": false, \"depth\": 6, \"iterations\": 250, \"l2_leaf_reg\": 15, \"learning_rate\": 0.03, \"random_seed\": 42, \"verbose\": false}",
+  "mlflow_run_id": "3eb15eecf6c64c45a70c75d9817a399d",
+  "overrides": {
+    "depth": 6,
+    "iterations": 250,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 15
+  },
+  "optimized_threshold": 0.24657374967161752,
+  "optimized_validation_metrics": {
+    "average_precision": 0.3411513717479987,
+    "roc_auc": 0.7877617537286834,
+    "accuracy": 0.916072908036454,
+    "balanced_accuracy": 0.6692157434804475,
+    "precision": 0.35119047619047616,
+    "recall": 0.38663171690694625,
+    "f1": 0.3680598877105427,
+    "brier_score": 0.050772399118868265,
+    "threshold": 0.24657374967161752,
+    "true_negatives": 10762,
+    "false_positives": 545,
+    "false_negatives": 468,
+    "true_positives": 295
+  },
+  "dataset_sha256": "ca08a6753a7f34f9d8b4aea5831b524d59b5ab00a496dc6a9f4f05a552691ea1"
+}
