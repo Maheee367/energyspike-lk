@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EnergySpike LK | Electricity Intelligence</title>
+
+    <style>
+        :root {
+            --background: #f1f5f2;
+            --surface: #ffffff;
+            --primary: #123b3b;
+            --accent: #c8f277;
+            --muted: #63756f;
+            --border: #dce5df;
+            --warning: #a85e17;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--primary);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 24px 5%;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 5px 13px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--muted);
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin: 12px 0;
+        }
+
+        h2, h3 { margin-top: 0; }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 22px;
+            margin-top: 28px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 15px 0 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-size: 16px;
+            background: #f9fbfa;
+            color: var(--primary);
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #77a991;
+            outline-offset: 2px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 22px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #23534d; }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .result {
+            text-align: center;
+            border-radius: 14px;
+            background: #edf5f0;
+            padding: 22px;
+            margin-bottom: 16px;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .warning {
+            background: #fff0dc;
+            color: var(--warning);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .metric {
+            background: #f7f9f7;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 23px;
+        }
+
+        .info-section { margin-top: 22px; }
+
+        #advisory {
+            font-size: 14px;
+            background: #f2f6f3;
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        #error {
+            color: #a52b28;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        a { color: var(--primary); }
+
+        @media (max-width: 720px) {
+            .layout { grid-template-columns: 1fr; }
+            .card { padding: 19px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">⚡ EnergySpike LK</div>
+        <span class="badge">CatBoost · v1.0.0</span>
+    </div>
+</header>
+
+<main>
+
+    <div class="eyebrow">
+        SRI LANKAN HOUSEHOLD ENERGY INTELLIGENCE
+    </div>
+
+    <h1>Anticipate your next electricity surge.</h1>
+
+    <p class="muted">
+        Machine learning-powered early warning based on
+        your recent monthly electricity consumption.
+    </p>
+
+    <div class="layout">
+
+        <section class="card">
+
+            <h2>Consumption history</h2>
+
+            <p class="muted">
+                Use three consecutive, completed monthly
+                consumption readings in kWh.
+            </p>
+
+            <form id="prediction-form">
+
+                <label for="lag3">
+                    Three months before target (kWh)
+                </label>
+
+                <input id="lag3" type="number"
+                       min="0" max="100000" step="any"
+                       value="90" required>
+
+                <label for="lag2">
+                    Two months before target (kWh)
+                </label>
+
+                <input id="lag2" type="number"
+                       min="0" max="100000" step="any"
+                       value="100" required>
+
+                <label for="lag1">
+                    Most recent month (kWh)
+                </label>
+
+                <input id="lag1" type="number"
+                       min="0" max="100000" step="any"
+                       value="110" required>
+
+                <label for="month">Prediction month</label>
+
+                <select id="month" required>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+
+                <button id="predict-button" type="submit">
+                    Analyze surge risk →
+                </button>
+
+                <div id="error" role="alert"></div>
+
+            </form>
+
+        </section>
+
+        <section class="card" aria-live="polite">
+
+            <h2>Prediction results</h2>
+
+            <div class="result" id="result-card">
+
+                <div class="muted">MODEL SURGE SCORE</div>
+
+                <div class="score" id="score">—</div>
+
+                <strong id="classification">
+                    Awaiting prediction
+                </strong>
+
+            </div>
+
+            <div class="metric-grid">
+
+                <div class="metric">
+                    <span class="muted">Historical average</span>
+                    <strong id="average">—</strong>
+                    <span class="muted">kWh</span>
+                </div>
+
+                <div class="metric">
+                    <span class="muted">Surge threshold</span>
+                    <strong id="threshold">—</strong>
+                    <span class="muted">kWh</span>
+                </div>
+
+                <div class="metric">
+                    <span class="muted">Recent change</span>
+                    <strong id="change">—</strong>
+                    <span class="muted">kWh</span>
+                </div>
+
+                <div class="metric">
+                    <span class="muted">Alert cut-off</span>
+                    <strong id="cutoff">—</strong>
+                </div>
+
+            </div>
+
+            <div id="advisory">
+                Submit your consumption history to receive
+                an early-warning assessment.
+            </div>
+
+            <p class="muted">
+                Model scores are not independently calibrated
+                probabilities. A no-warning result does not
+                guarantee that consumption will remain stable.
+            </p>
+
+        </section>
+
+    </div>
+
+    <section class="card info-section">
+
+        <h2>About the model</h2>
+
+        <div class="metric-grid">
+
+            <div class="metric">
+                <span class="muted">Average precision</span>
+                <strong>0.3852</strong>
+            </div>
+
+            <div class="metric">
+                <span class="muted">ROC-AUC</span>
+                <strong>0.7996</strong>
+            </div>
+
+            <div class="metric">
+                <span class="muted">Precision</span>
+                <strong>54.00%</strong>
+            </div>
+
+            <div class="metric">
+                <span class="muted">Recall</span>
+                <strong>30.49%</strong>
+            </div>
+
+        </div>
+
+        <p>
+            EnergySpike LK uses an optimized CatBoost classifier
+            trained on historical Sri Lankan residential
+            electricity consumption records from RECON-SL.
+        </p>
+
+        <p class="muted">
+            Evaluation covered 12,056 household-month observations
+            during August–October 2024. This retrospective period
+            had prior exploratory exposure. Performance may vary
+            for other households and future periods.
+        </p>
+
+        <p>
+            <a href="/docs">API documentation</a>
+            &nbsp; · &nbsp;
+            <a href="https://github.com/Maheee367/energyspike-lk">
+                Project repository
+            </a>
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    EnergySpike LK · Academic ML Project · Sri Lanka
+    <br>
+    Early-warning decision support, not a guaranteed forecast.
+</footer>
+
+<script>
+
+    const form = document.getElementById("prediction-form");
+    const button = document.getElementById("predict-button");
+
+    const nextMonth = ((new Date().getMonth() + 1) % 12) + 1;
+    document.getElementById("month").value = String(nextMonth);
+
+    const setText = (id, value) => {
+        document.getElementById(id).textContent = value;
+    };
+
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        button.disabled = true;
+        button.textContent = "Analyzing...";
+        setText("error", "");
+
+        const payload = {
+            lag_1: Number(document.getElementById("lag1").value),
+            lag_2: Number(document.getElementById("lag2").value),
+            lag_3: Number(document.getElementById("lag3").value),
+            target_month: Number(
+                document.getElementById("month").value
+            )
+        };
+
+        try {
+
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    "Prediction failed. Check your inputs and try again."
+                );
+            }
+
+            const data = await response.json();
+
+            setText(
+                "score",
+                (data.surge_score * 100).toFixed(2) + "%"
+            );
+
+            setText(
+                "classification",
+                data.surge_warning
+                    ? "SURGE WARNING"
+                    : "NO SURGE WARNING"
+            );
+
+            document.getElementById("result-card")
+                .classList.toggle("warning", data.surge_warning);
+
+            setText(
+                "average",
+                data.historical_average_kwh.toFixed(1)
+            );
+
+            setText(
+                "threshold",
+                data.surge_threshold_kwh.toFixed(1)
+            );
+
+            setText(
+                "change",
+                data.recent_change_kwh.toFixed(1)
+            );
+
+            setText(
+                "cutoff",
+                (data.decision_threshold * 100).toFixed(2) + "%"
+            );
+
+            setText("advisory", data.advisory);
+
+        } catch (error) {
+
+            setText("error", error.message);
+
+            // Clear stale predictions after a failed request.
+            ["score", "average", "threshold", "change", "cutoff"]
+                .forEach(id => setText(id, "—"));
+
+            setText("classification", "Prediction unavailable");
+            setText("advisory", "Please try again.");
+
+            document.getElementById("result-card")
+                .classList.remove("warning");
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Analyze surge risk →";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
