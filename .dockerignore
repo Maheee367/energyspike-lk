@@ -1,0 +1,17 @@
+
+**
+
+!Dockerfile
+!requirements-app.txt
+
+!app/
+!app/**
+
+!models/
+!models/model.cbm
+!models/model_metadata.json
+
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
