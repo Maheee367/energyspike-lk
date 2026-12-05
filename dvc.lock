@@ -105,3 +105,127 @@ stages:
       hash: md5
       md5: 8b6212f025571834851b80c210636369
       size: 418
+  train:
+    cmd: uv run python -m src.train
+    deps:
+    - path: data/processed/historical_features.parquet
+      hash: md5
+      md5: 7f746f9037b4d01de797014e0346cc6b
+      size: 1459062
+    - path: params.yaml
+      hash: md5
+      md5: 91a1dd1a8d9e1d48bb4fd62b7f0763c9
+      size: 1275
+    - path: reports/tuning_selection.json
+      hash: md5
+      md5: 7bccdd1d078ed3d493e9bf8bfc540250
+      size: 1278
+    - path: src/data.py
+      hash: md5
+      md5: d9120683fff223613c0ed41b7d13be32
+      size: 5016
+    - path: src/features.py
+      hash: md5
+      md5: c8ea93a1ef3310672e46f32c728f16fd
+      size: 7413
+    - path: src/metrics.py
+      hash: md5
+      md5: 7289fc819b15e32399c93a98e25a5414
+      size: 2048
+    - path: src/train.py
+      hash: md5
+      md5: 6a9562ad23c6d6e2b54edc8f6c3534c2
+      size: 4922
+    - path: uv.lock
+      hash: md5
+      md5: 44a63a6be0aa9378babd9faf3ea22c59
+      size: 949533
+    outs:
+    - path: models/model.cbm
+      hash: md5
+      md5: 29c1e0de1c7a9540036e59963390b1ab
+      size: 288216
+    - path: models/model_metadata.json
+      hash: md5
+      md5: 846aff19bbd9b4c8553207a49dbc017b
+      size: 1594
+  evaluate:
+    cmd: uv run python -m src.evaluate
+    deps:
+    - path: data/processed/historical_features.parquet
+      hash: md5
+      md5: 7f746f9037b4d01de797014e0346cc6b
+      size: 1459062
+    - path: models/model.cbm
+      hash: md5
+      md5: 29c1e0de1c7a9540036e59963390b1ab
+      size: 288216
+    - path: models/model_metadata.json
+      hash: md5
+      md5: 846aff19bbd9b4c8553207a49dbc017b
+      size: 1594
+    - path: params.yaml
+      hash: md5
+      md5: 91a1dd1a8d9e1d48bb4fd62b7f0763c9
+      size: 1275
+    - path: src/data.py
+      hash: md5
+      md5: d9120683fff223613c0ed41b7d13be32
+      size: 5016
+    - path: src/evaluate.py
+      hash: md5
+      md5: 3c5de69b82b76b02528a4866905b6f59
+      size: 8087
+    - path: src/experiments.py
+      hash: md5
+      md5: 843f1ba77ab5ba9ea4126b13c116198d
+      size: 8548
+    - path: src/features.py
+      hash: md5
+      md5: c8ea93a1ef3310672e46f32c728f16fd
+      size: 7413
+    - path: src/metrics.py
+      hash: md5
+      md5: 7289fc819b15e32399c93a98e25a5414
+      size: 2048
+    - path: src/models.py
+      hash: md5
+      md5: c6e79cf022abad92f2c2e2c0c168ea6f
+      size: 1793
+    - path: src/tracking.py
+      hash: md5
+      md5: 770549228abfe3309460c8940b4a24b1
+      size: 518
+    - path: src/train.py
+      hash: md5
+      md5: 6a9562ad23c6d6e2b54edc8f6c3534c2
+      size: 4922
+    - path: src/tune.py
+      hash: md5
+      md5: c7fa4e31c5e4a51aa3d5a37ad9b9e520
+      size: 12083
+    - path: uv.lock
+      hash: md5
+      md5: 44a63a6be0aa9378babd9faf3ea22c59
+      size: 949533
+    outs:
+    - path: reports/figures/final_confusion_matrix.png
+      hash: md5
+      md5: 52a7336f1b30b2be6dfa44ce734421ca
+      size: 30970
+    - path: reports/figures/final_pr_curve.png
+      hash: md5
+      md5: 5a8e1f4b98fe6eec5970e467268fb43b
+      size: 60486
+    - path: reports/figures/shap_importance.png
+      hash: md5
+      md5: 3e85780d6144971a25f038d0689a94ed
+      size: 57266
+    - path: reports/final_metrics.json
+      hash: md5
+      md5: 8bbf64552196e470779818dcb376878c
+      size: 880
+    - path: reports/test_comparison.csv
+      hash: md5
+      md5: af084129f255dd8f2a49867ccbe6769d
+      size: 2102

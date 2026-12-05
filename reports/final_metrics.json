@@ -1,0 +1,29 @@
+{
+  "model": "catboost_optimized",
+  "model_version": "1.0.0",
+  "threshold": 0.24657374967161752,
+  "evaluation_records": 12056,
+  "positive_records": 774,
+  "positive_rate": 0.06420039814200398,
+  "start_date": "2024-08-01",
+  "end_date": "2024-10-01",
+  "metrics": {
+    "average_precision": 0.3852181025794106,
+    "roc_auc": 0.7995744060993089,
+    "accuracy": 0.9387027206370272,
+    "balanced_accuracy": 0.643546785325416,
+    "precision": 0.540045766590389,
+    "recall": 0.3049095607235142,
+    "f1": 0.3897605284888522,
+    "brier_score": 0.04869536402461649,
+    "threshold": 0.24657374967161752,
+    "true_negatives": 11081,
+    "false_positives": 201,
+    "false_negatives": 538,
+    "true_positives": 236
+  },
+  "limitations": {
+    "prior_exploratory_exposure": true,
+    "evaluation_type": "Chronological retrospective evaluation"
+  }
+}

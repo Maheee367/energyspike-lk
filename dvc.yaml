@@ -45,3 +45,49 @@ stages:
     metrics:
       - reports/feature_summary.json:
           cache: false
+
+
+  train:
+    cmd: uv run python -m src.train
+    deps:
+      - src/train.py
+      - src/data.py
+      - src/features.py
+      - src/metrics.py
+      - params.yaml
+      - uv.lock
+      - reports/tuning_selection.json
+      - data/processed/historical_features.parquet
+    outs:
+      - models/model.cbm
+      - models/model_metadata.json
+
+  evaluate:
+    cmd: uv run python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/train.py
+      - src/data.py
+      - src/features.py
+      - src/metrics.py
+      - src/models.py
+      - src/experiments.py
+      - src/tune.py
+      - src/tracking.py
+      - params.yaml
+      - uv.lock
+      - data/processed/historical_features.parquet
+      - models/model.cbm
+      - models/model_metadata.json
+    metrics:
+      - reports/final_metrics.json:
+          cache: false
+    outs:
+      - reports/test_comparison.csv:
+          cache: false
+      - reports/figures/final_confusion_matrix.png:
+          cache: false
+      - reports/figures/final_pr_curve.png:
+          cache: false
+      - reports/figures/shap_importance.png:
+          cache: false
