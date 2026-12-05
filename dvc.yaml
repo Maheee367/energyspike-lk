@@ -1,0 +1,47 @@
+
+stages:
+  prepare:
+    cmd: uv run python -m src.data
+
+    deps:
+      - src/data.py
+      - src/schemas.py
+      - pyproject.toml
+      - uv.lock
+      - data/raw/data/consumption_data/non_smart_meter/monthly_consumption.csv
+      - data/raw/data/survey_data/survey_dates.csv
+
+    params:
+      - data
+
+    outs:
+      - data/interim/monthly_consumption.parquet
+      - data/interim/survey_dates.parquet
+
+    metrics:
+      - reports/data_quality.json:
+          cache: false
+
+  features:
+    cmd: uv run python -m src.features
+
+    deps:
+      - src/features.py
+      - src/data.py
+      - pyproject.toml
+      - uv.lock
+      - data/interim/monthly_consumption.parquet
+      - data/interim/survey_dates.parquet
+
+    params:
+      - data
+      - features
+      - target
+      - evaluation
+
+    outs:
+      - data/processed/historical_features.parquet
+
+    metrics:
+      - reports/feature_summary.json:
+          cache: false

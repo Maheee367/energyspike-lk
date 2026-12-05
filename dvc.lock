@@ -1,0 +1,107 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: uv run python -m src.data
+    deps:
+    - path: 
+        data/raw/data/consumption_data/non_smart_meter/monthly_consumption.csv
+      hash: md5
+      md5: 874d74528ba432dd3c3e7424570eaf1e
+      size: 2175982
+    - path: data/raw/data/survey_data/survey_dates.csv
+      hash: md5
+      md5: 3dd386f137ae7bd599c4d4c07e8aedf8
+      size: 169607
+    - path: pyproject.toml
+      hash: md5
+      md5: ba9c9cfcea5eba8a59f455f97f053ad8
+      size: 538
+    - path: src/data.py
+      hash: md5
+      md5: d9120683fff223613c0ed41b7d13be32
+      size: 5016
+    - path: src/schemas.py
+      hash: md5
+      md5: 5aa1400ef1b1d8e60af6e8d5e66f2eda
+      size: 1160
+    - path: uv.lock
+      hash: md5
+      md5: 44a63a6be0aa9378babd9faf3ea22c59
+      size: 949533
+    params:
+      params.yaml:
+        data:
+          raw_dir: data/raw/data
+          interim_dir: data/interim
+          processed_dir: data/processed
+          survey_wave: 1
+    outs:
+    - path: data/interim/monthly_consumption.parquet
+      hash: md5
+      md5: dc3f9faac7c784edc1a8a35c7ecb77ec
+      size: 176063
+    - path: data/interim/survey_dates.parquet
+      hash: md5
+      md5: 8b4adbdcc4cca0f73f7602348b51e71c
+      size: 31348
+    - path: reports/data_quality.json
+      hash: md5
+      md5: 6a9a2fc44f22436bef31b085f8b794ed
+      size: 307
+  features:
+    cmd: uv run python -m src.features
+    deps:
+    - path: data/interim/monthly_consumption.parquet
+      hash: md5
+      md5: dc3f9faac7c784edc1a8a35c7ecb77ec
+      size: 176063
+    - path: data/interim/survey_dates.parquet
+      hash: md5
+      md5: 8b4adbdcc4cca0f73f7602348b51e71c
+      size: 31348
+    - path: pyproject.toml
+      hash: md5
+      md5: ba9c9cfcea5eba8a59f455f97f053ad8
+      size: 538
+    - path: src/data.py
+      hash: md5
+      md5: d9120683fff223613c0ed41b7d13be32
+      size: 5016
+    - path: src/features.py
+      hash: md5
+      md5: c8ea93a1ef3310672e46f32c728f16fd
+      size: 7413
+    - path: uv.lock
+      hash: md5
+      md5: 44a63a6be0aa9378babd9faf3ea22c59
+      size: 949533
+    params:
+      params.yaml:
+        data:
+          raw_dir: data/raw/data
+          interim_dir: data/interim
+          processed_dir: data/processed
+          survey_wave: 1
+        evaluation:
+          primary_metric: average_precision
+          random_state: 42
+          validation_start: '2024-05-01'
+          test_start: '2024-08-01'
+        features:
+          history_months: 3
+          exclude_missing_windows: true
+          retain_zero_consumption: true
+          retain_extreme_consumption: true
+        target:
+          name: consumption_surge
+          relative_increase: 0.3
+          absolute_increase_kwh: 20.0
+    outs:
+    - path: data/processed/historical_features.parquet
+      hash: md5
+      md5: 7f746f9037b4d01de797014e0346cc6b
+      size: 1459062
+    - path: reports/feature_summary.json
+      hash: md5
+      md5: 8b6212f025571834851b80c210636369
+      size: 418
